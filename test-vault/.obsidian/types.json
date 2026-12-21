@@ -3,6 +3,8 @@
     "aliases": "aliases",
     "cssclasses": "multitext",
     "tags": "tags",
-    "reports_to": "multitext"
+    "reports_to": "multitext",
+    "companies": "multitext",
+    "companies_previous": "multitext"
   }
 }

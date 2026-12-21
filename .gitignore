@@ -10,4 +10,5 @@ main.js
 # Test vault: links to the build (npm run test-vault) and Obsidian's own state
 test-vault/.obsidian/plugins/
 test-vault/.obsidian/workspace*.json
+test-vault/.obsidian/appearance.json
 test-vault/.trash/
