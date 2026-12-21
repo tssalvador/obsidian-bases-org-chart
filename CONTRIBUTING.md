@@ -18,6 +18,17 @@ npm run lint     # ESLint with Obsidian's plugin rules
 
 To try changes in Obsidian, put the repository (or a symlink to it) at `<vault>/.obsidian/plugins/bases-org-chart/`, run `npm run dev`, and reload the plugin (toggle it off and on under Settings → Community plugins).
 
+### Test vault
+
+`test-vault/` is a small vault for trying the plugin without touching your own notes. It holds 14 fictional people in `People/` and `OrgChart Fixtures.base` with three views (All fixtures, Acme only, By team). The people cover two companies, teams, dotted lines, a reporting loop and a manager who isn't in the vault. Their phone numbers and e-mail addresses are reserved for fictional use, and the avatars are CC0 (see `docs/CREDITS.md`).
+
+```bash
+npm run build        # or keep npm run dev running
+npm run test-vault   # links main.js, manifest.json and styles.css into the vault
+```
+
+Then open the `test-vault` folder as a vault in Obsidian (Open another vault → Open folder as vault) and turn on community plugins. The plugin's settings in this vault stay separate from your own vaults and start at the defaults. After a test has edited the notes, `git restore test-vault/` puts them back.
+
 ## Conventions
 
 - **Dependencies:** keep them to a minimum. There are no runtime dependencies; the layout is a small in-house tidy-tree algorithm. Dev dependencies follow Obsidian's sample plugin (TypeScript, esbuild, the Obsidian type definitions, and ESLint with `eslint-plugin-obsidianmd`). Tests use Node's built-in runner, typed by a small local shim instead of `@types/node`. Prefer writing a few dozen lines over adding a package, and pin exact versions.

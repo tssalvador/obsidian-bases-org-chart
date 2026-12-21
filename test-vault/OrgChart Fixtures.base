@@ -1,0 +1,21 @@
+filters:
+  and:
+    - type == "OrgChartFixture"
+views:
+  - type: org-chart
+    name: All fixtures
+    hideIsolated: false
+  - type: org-chart
+    name: Acme only
+    filters:
+      or:
+        - companies.contains("Acme")
+        - companies_previous.contains("Acme")
+  - type: org-chart
+    name: By team
+    filters:
+      and:
+        - companies.contains("Acme")
+    groupBy:
+      property: teams
+      direction: ASC
