@@ -27,7 +27,7 @@ npm run build        # or keep npm run dev running
 npm run test-vault   # links main.js, manifest.json and styles.css into the vault
 ```
 
-Then open the `test-vault` folder as a vault in Obsidian (Open another vault → Open folder as vault) and turn on community plugins. The plugin's settings in this vault stay separate from your own vaults and start at the defaults. After a test has edited the notes, `git restore test-vault/` puts them back.
+Then open the `test-vault` folder as a vault in Obsidian (Open another vault → Open folder as vault) and turn on community plugins. The plugin's settings in this vault stay separate from your own vaults. The first `npm run test-vault` gives them starting values that match the fixtures: `title` as the name, `role`, `phone` and `e-mail` as card fields, and `companies` for colours and membership. With the defaults, cards would have nothing to edit in place. Delete `test-vault/.obsidian/plugins/bases-org-chart/data.json` and run it again to go back to those starting values. After a test has edited the notes, `git restore test-vault/` puts them back.
 
 ## Conventions
 
