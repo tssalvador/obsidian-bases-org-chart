@@ -10,6 +10,7 @@
     "test": "rm -rf .test-build && esbuild 'test/*.test.ts' --bundle --platform=node --format=cjs --outdir=.test-build --out-extension:.js=.cjs --log-level=warning && node --test .test-build/*.test.cjs",
     "lint": "eslint src test eslint.config.mts",
     "check:versions": "node scripts/check-versions.mjs",
+    "test-vault": "node scripts/test-vault.mjs",
     "check": "npm run check:versions && npm run build && npm run lint && npm test && npm audit --audit-level=high"
   },
   "keywords": [
