@@ -65,13 +65,16 @@ export class CardEditor {
     // out of the panel (and so save and close it) before the click lands.
     // The box keeps focus; clicking a label still moves to its box on click.
     this.el.addEventListener("mousedown", (e) => {
-      if (!(e.target instanceof HTMLInputElement)) e.preventDefault();
+      // Checked by tag name rather than instanceof: before Obsidian 1.16, instanceof
+      // is false for nodes in a pop-out window, and instanceOf() is deprecated from 1.16.
+      // Plain instanceof is enough once minAppVersion is 1.16 or later.
+      if (e.targetNode?.nodeName !== "INPUT") e.preventDefault();
     });
     this.el.addEventListener("keydown", (e) => {
       e.stopPropagation();
       if (e.isComposing) return;
       // Enter on the file name follows the link (save and open) rather than just saving.
-      if (e.key === "Enter" && e.target instanceof HTMLAnchorElement) return;
+      if (e.key === "Enter" && e.targetNode?.nodeName === "A") return;
       if (e.key === "Enter") {
         e.preventDefault();
         this.close(true);
